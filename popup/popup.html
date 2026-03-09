@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comment Picker IG</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <img src="../icons/icon48.png" alt="Logo" class="header__logo" />
+        <div class="header__text">
+          <h1 class="header__title">Comment Picker IG</h1>
+          <p class="header__subtitle">Instagram Giveaway Tool</p>
+        </div>
+        <div class="header__actions" id="popoutActions">
+          <button id="btnSidePanel" class="btn-icon" title="Open in Side Panel">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="1" y="2" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <line x1="6" y1="2" x2="6" y2="14" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button id="btnPopoutTab" class="btn-icon" title="Open in New Tab">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 2H3C2.44772 2 2 2.44772 2 3V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M10 2H14V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 2L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Status bar -->
+      <div id="statusBar" class="status-bar status-bar--idle">
+        <span id="statusIcon">⏸</span>
+        <span id="statusText">Ready</span>
+      </div>
+
+      <!-- Scan Section -->
+      <section id="sectionScan" class="section">
+        <button id="btnScan" class="btn btn--primary btn--full">
+          <span class="btn__icon">📡</span> Scan Comments
+        </button>
+        <div class="divider">
+          <span>or</span>
+        </div>
+        <button id="btnLoadCsv" class="btn btn--secondary btn--full">
+          <span class="btn__icon">📂</span> Load from CSV
+        </button>
+        <input type="file" id="csvFileInput" accept=".csv" hidden />
+      </section>
+
+      <!-- Progress Section (hidden by default) -->
+      <section id="sectionProgress" class="section" hidden>
+        <div class="progress">
+          <div class="progress__bar">
+            <div id="progressFill" class="progress__fill"></div>
+          </div>
+          <p id="progressText" class="progress__text">Scanning...</p>
+        </div>
+        <button id="btnCancelScan" class="btn btn--danger btn--small">
+          Cancel
+        </button>
+      </section>
+
+      <!-- Config Section (hidden by default) -->
+      <section id="sectionConfig" class="section" hidden>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__number" id="statTotal">0</span>
+            <span class="stat__label">Comments</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number" id="statUnique">0</span>
+            <span class="stat__label">Unique Users</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number" id="statFiltered">0</span>
+            <span class="stat__label">After Filters</span>
+          </div>
+        </div>
+
+        <div class="config">
+          <div class="config__row">
+            <label for="inputWinners">Winners</label>
+            <input
+              type="number"
+              id="inputWinners"
+              class="config__input"
+              value="1"
+              min="1"
+              max="100"
+            />
+          </div>
+          <div class="config__row">
+            <label for="inputAlternates">Alternates</label>
+            <input
+              type="number"
+              id="inputAlternates"
+              class="config__input"
+              value="0"
+              min="0"
+              max="100"
+            />
+          </div>
+          <div class="config__row">
+            <label for="checkUnique">Unique users only</label>
+            <input type="checkbox" id="checkUnique" checked />
+          </div>
+          <div class="config__row">
+            <label for="checkExcludeAuthor">Exclude post author</label>
+            <input type="checkbox" id="checkExcludeAuthor" checked />
+          </div>
+          <div class="config__row">
+            <label for="inputMention">Must mention</label>
+            <input
+              type="text"
+              id="inputMention"
+              class="config__input config__input--text"
+              placeholder="@username (optional)"
+            />
+          </div>
+        </div>
+
+        <button id="btnDraw" class="btn btn--accent btn--full">
+          <span class="btn__icon">🎲</span> DRAW WINNERS
+        </button>
+
+        <!-- Results (appears here after draw) -->
+        <div id="sectionResults" hidden>
+          <h2 class="section__title">🏆 Results</h2>
+
+          <div id="resultsWinners" class="results"></div>
+          <div id="resultsAlternates" class="results"></div>
+
+          <div class="actions-row">
+            <button id="btnReroll" class="btn btn--secondary btn--small">
+              🔄 Re-roll
+            </button>
+            <button id="btnCopyResults" class="btn btn--secondary btn--small">
+              📋 Copy
+            </button>
+            <button id="btnExportResults" class="btn btn--secondary btn--small">
+              💾 CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="btnExportComments" class="btn btn--ghost btn--small">
+            💾 Export Comments CSV
+          </button>
+          <button id="btnNewScan" class="btn btn--ghost btn--small">
+            🔄 New Scan
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

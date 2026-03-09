@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Comment Picker IG",
+  "description": "Pick random winners from Instagram post comments. Scan, filter, and export giveaway results.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
